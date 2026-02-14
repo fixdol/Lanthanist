@@ -1,9 +1,9 @@
 package com.fxd927.lanthanist.light;
 
 public interface ILightStorage {
-    int receiveLight(int var1, boolean var2);
+    int receiveLight(int maxReceive, boolean simulate);
 
-    int extractLight(int var1, boolean var2);
+    int extractLight(int maxExtract, boolean simulate);
 
     int getLightStored();
 

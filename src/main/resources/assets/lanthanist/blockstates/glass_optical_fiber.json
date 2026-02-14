@@ -1,0 +1,11 @@
+{
+  "multipart": [
+    { "apply": { "model": "lanthanist:block/glass_optical_fiber" } },
+    { "when": { "north": "true" }, "apply": { "model": "lanthanist:block/glass_optical_fiber_connector", "y": 0 } },
+    { "when": { "east": "true" }, "apply": { "model": "lanthanist:block/glass_optical_fiber_connector", "y": 90 } },
+    { "when": { "south": "true" }, "apply": { "model": "lanthanist:block/glass_optical_fiber_connector", "y": 180 } },
+    { "when": { "west": "true" }, "apply": { "model": "lanthanist:block/glass_optical_fiber_connector", "y": 270 } },
+    { "when": { "up": "true" }, "apply": { "model": "lanthanist:block/glass_optical_fiber_connector", "x": -90 } },
+    { "when": { "down": "true" }, "apply": { "model": "lanthanist:block/glass_optical_fiber_connector", "x": 90 } }
+  ]
+}

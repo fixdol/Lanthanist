@@ -1,0 +1,7 @@
+{
+  "parent": "lanthanist:block/optical_fiber",
+  "textures": {
+    "0": "lanthanist:block/glass_optical_fiber",
+    "particle": "lanthanist:block/glass_optical_fiber"
+  }
+}

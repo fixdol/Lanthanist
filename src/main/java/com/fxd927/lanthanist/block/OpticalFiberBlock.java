@@ -1,21 +1,32 @@
-package com.fxd927.lanthanist.block.cable;
+package com.fxd927.lanthanist.block;
 
+import com.fxd927.lanthanist.block.blockentity.OpticalFiberBlockEntity;
+import com.fxd927.lanthanist.capabilities.LanthanistCapabilities;
 import com.fxd927.lanthanist.light.ILightStorage;
+import com.fxd927.lanthanist.registries.LanthanistBlockEntityTypes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.DirectionalBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.capabilities.IBlockCapabilityProvider;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.NotNull;
-
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public abstract class OpticalFiberBlock extends CableBlock implements IBlockCapabilityProvider<ILightStorage, Direction> {
     public OpticalFiberBlock(Properties properties) {
@@ -28,7 +39,7 @@ public abstract class OpticalFiberBlock extends CableBlock implements IBlockCapa
             return false;
         }
 
-        return level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, direction.getOpposite()) != null;
+        return level.getCapability(LanthanistCapabilities.LightStorage.BLOCK, pos, direction.getOpposite()) != null;
     }
 
     @Override

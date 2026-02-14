@@ -1,4 +1,4 @@
-package com.fxd927.lanthanist.block.cable;
+package com.fxd927.lanthanist.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;

@@ -1,10 +1,7 @@
 package com.fxd927.lanthanist.registries;
 
 import com.fxd927.lanthanist.Lanthanist;
-import com.fxd927.lanthanist.block.BasicMachineCasingBlock;
-import com.fxd927.lanthanist.block.LightAccumulatorBlock;
-import com.fxd927.lanthanist.block.SunAbsorberBlock;
-import com.fxd927.lanthanist.block.cable.GlassOpticalFiberCableBlock;
+import com.fxd927.lanthanist.block.*;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -26,8 +23,8 @@ public class LanthanistBlocks {
     public static final DeferredBlock<Block> DEEPSLATE_RARE_EARTH_ORE;
     public static final DeferredBlock<Block> RAW_RARE_EARTH_BLOCK;
     public static final DeferredBlock<SunAbsorberBlock> SUN_ABSORBER;
-    public static final DeferredBlock<GlassOpticalFiberCableBlock> GLASS_OPTICAL_FIBER_CABLE;
     public static final DeferredBlock<LightAccumulatorBlock> LIGHT_ACCUMULATOR_BLOCK;
+    public static final DeferredBlock<GlassOpticalFiberBlock> GLASS_OPTICAL_FIBER_BLOCK;
     public static final DeferredBlock<BasicMachineCasingBlock> BASIC_MACHINE_CASING_BLOCK;
 
     private static <T extends  Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block){
@@ -78,12 +75,12 @@ public class LanthanistBlocks {
                 .strength(5.0f,6.0F)
                 .sound(SoundType.METAL)
         ));
-        GLASS_OPTICAL_FIBER_CABLE = registerBlock("glass_optical_fiber_block", () -> new GlassOpticalFiberCableBlock(BlockBehaviour.Properties.of()
+        LIGHT_ACCUMULATOR_BLOCK = registerBlock("light_accumulator", () -> new LightAccumulatorBlock(BlockBehaviour.Properties.of()
                 .requiresCorrectToolForDrops()
                 .strength(5.0f,6.0F)
-                .sound(SoundType.GLASS)
+                .sound(SoundType.METAL)
         ));
-        LIGHT_ACCUMULATOR_BLOCK = registerBlock("light_accumulator", () -> new LightAccumulatorBlock(BlockBehaviour.Properties.of()
+        GLASS_OPTICAL_FIBER_BLOCK = registerBlock("glass_optical_fiber_block", () -> new GlassOpticalFiberBlock(BlockBehaviour.Properties.of()
                 .requiresCorrectToolForDrops()
                 .strength(5.0f,6.0F)
                 .sound(SoundType.METAL)

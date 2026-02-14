@@ -1,4 +1,4 @@
-package com.fxd927.lanthanist.block.cable;
+package com.fxd927.lanthanist.block.blockentity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
