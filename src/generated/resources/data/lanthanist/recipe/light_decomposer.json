@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "lanthanist:dysprosium_ingot"
+    },
+    "F": {
+      "item": "lanthanist:quartz_glass_optical_fiber"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "pattern": [
+    "IGI",
+    "DSD",
+    "IFI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:light_decomposer"
+  }
+}

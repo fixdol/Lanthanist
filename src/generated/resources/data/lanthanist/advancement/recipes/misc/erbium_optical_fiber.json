@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_erbium_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lanthanist:erbium_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lanthanist:erbium_optical_fiber"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_erbium_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lanthanist:erbium_optical_fiber"
+    ]
+  }
+}

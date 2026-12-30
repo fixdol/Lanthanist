@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "lanthanist:erbium_ingot"
+  },
+  "light_per_tick": 20,
+  "result": {
+    "count": 1,
+    "id": "lanthanist:erbium_dust"
+  },
+  "time": 100
+}

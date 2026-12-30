@@ -16,12 +16,15 @@ import java.util.List;
 
 public class LanthanistPlacedFeatures {
     public static final ResourceKey<PlacedFeature> RARE_EARTH_ORE_PLACED_KEY = registerKey("rare-earth_ore_placed");
+    public static final ResourceKey<PlacedFeature> RARE_EARTH_ORE_SMALL_PLACED_KEY = registerKey("rare-earth_ore_small_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context){
         var configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
 
         register(context, RARE_EARTH_ORE_PLACED_KEY, configuredFeatures.getOrThrow(LanthanistConfiguredFeatures.RARE_EARTH_ORE_KEY),
-                LanthanistOrePlacement.commonOrePlacement(5, HeightRangePlacement.triangle(VerticalAnchor.absolute(-80), VerticalAnchor.absolute(80))));
+                LanthanistOrePlacement.commonOrePlacement(12, HeightRangePlacement.triangle(VerticalAnchor.absolute(-32), VerticalAnchor.absolute(64))));
+        register(context, RARE_EARTH_ORE_SMALL_PLACED_KEY, configuredFeatures.getOrThrow(LanthanistConfiguredFeatures.RARE_EARTH_ORE_SMALL_KEY),
+                LanthanistOrePlacement.commonOrePlacement(9, HeightRangePlacement.uniform(VerticalAnchor.absolute(-64), VerticalAnchor.absolute(64))));
     }
 
     private static ResourceKey<PlacedFeature> registerKey(String name){

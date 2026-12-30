@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "lanthanist:lanthanum_nugget"
+    },
+    "P": {
+      "item": "lanthanist:photothermal_element"
+    }
+  },
+  "pattern": [
+    "INI",
+    "NPN",
+    "INI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:heating_panel"
+  }
+}

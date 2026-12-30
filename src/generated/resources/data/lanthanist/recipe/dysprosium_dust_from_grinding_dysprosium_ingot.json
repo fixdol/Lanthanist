@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "lanthanist:dysprosium_ingot"
+  },
+  "light_per_tick": 20,
+  "result": {
+    "count": 1,
+    "id": "lanthanist:dysprosium_dust"
+  },
+  "time": 100
+}

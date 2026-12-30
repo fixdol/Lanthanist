@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "lanthanist:erbium_ingot"
+    },
+    "F": {
+      "item": "lanthanist:quartz_glass_optical_fiber"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "FEF",
+    "FFF"
+  ],
+  "result": {
+    "count": 8,
+    "id": "lanthanist:erbium_optical_fiber"
+  }
+}

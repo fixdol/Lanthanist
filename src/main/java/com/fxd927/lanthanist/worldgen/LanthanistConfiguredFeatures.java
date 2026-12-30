@@ -18,6 +18,7 @@ import java.util.List;
 
 public class LanthanistConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> RARE_EARTH_ORE_KEY = registerKey("rare-earth_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> RARE_EARTH_ORE_SMALL_KEY = registerKey("rare-earth_ore_small");
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?,?>> context){
         RuleTest stoneReplaceables = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
@@ -27,7 +28,8 @@ public class LanthanistConfiguredFeatures {
                 OreConfiguration.target(stoneReplaceables, LanthanistBlocks.RARE_EARTH_ORE.get().defaultBlockState()),
                 OreConfiguration.target(deepslateReplaceables, LanthanistBlocks.DEEPSLATE_RARE_EARTH_ORE.get().defaultBlockState()));
 
-        register(context, RARE_EARTH_ORE_KEY, Feature.ORE, new OreConfiguration(rareEarthOres, 6));
+        register(context, RARE_EARTH_ORE_KEY, Feature.ORE, new OreConfiguration(rareEarthOres, 8));
+        register(context, RARE_EARTH_ORE_SMALL_KEY, Feature.ORE, new OreConfiguration(rareEarthOres, 4));
     }
 
     public static ResourceKey<ConfiguredFeature<?,?>> registerKey(String name){

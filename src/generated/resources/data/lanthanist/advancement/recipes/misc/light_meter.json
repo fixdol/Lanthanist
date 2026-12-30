@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_quartz_glass_optical_fiber": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lanthanist:quartz_glass_optical_fiber"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lanthanist:light_meter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_quartz_glass_optical_fiber"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lanthanist:light_meter"
+    ]
+  }
+}

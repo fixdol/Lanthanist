@@ -1,0 +1,13 @@
+{
+  "type": "lanthanist:light_decomposing",
+  "ingredient": {
+    "item": "lanthanist:rare-earth_ore"
+  },
+  "light_per_tick": 1,
+  "result": {
+    "count": 1,
+    "id": "lanthanist:lanthanum_dust"
+  },
+  "time": 200,
+  "wavelength": "450"
+}

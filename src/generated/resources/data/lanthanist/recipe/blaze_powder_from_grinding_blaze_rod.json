@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "minecraft:blaze_rod"
+  },
+  "light_per_tick": 20,
+  "result": {
+    "count": 4,
+    "id": "minecraft:blaze_powder"
+  },
+  "time": 100
+}

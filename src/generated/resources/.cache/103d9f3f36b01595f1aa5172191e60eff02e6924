@@ -1,4 +1,6 @@
-// 1.21.1	2025-02-07T19:24:59.2315178	Registries
-d3ebe665ae827b283621f32b56910719a7b813d2 data/lanthanist/neoforge/biome_modifier/add_rare-earth_ore.json
-171d5a4e1740ba2710f3df836ec5000aa561c0c6 data/lanthanist/worldgen/configured_feature/rare-earth_ore.json
-9be803e4511c358c95eaf77538f88581e2eee0c9 data/lanthanist/worldgen/placed_feature/rare-earth_ore_placed.json
+// 1.21.1	2026-12-30T17:43:59.0625376	Registries
+6cd3e425e79debcb14c28eb814c4ae6f2e48d2d8 data/lanthanist/neoforge/biome_modifier/add_rare-earth_ore.json
+2e4dfd5b0856c7939a6a20045f6db7ee24c8ef5d data/lanthanist/worldgen/configured_feature/rare-earth_ore.json
+6bc16227ab7300b695a4dcd5ca58140e66326e1f data/lanthanist/worldgen/configured_feature/rare-earth_ore_small.json
+6e9e6e535139e5275044343a444830a23051b860 data/lanthanist/worldgen/placed_feature/rare-earth_ore_placed.json
+420efb1478ea464bd40aef48aa114bb78440dccc data/lanthanist/worldgen/placed_feature/rare-earth_ore_small_placed.json

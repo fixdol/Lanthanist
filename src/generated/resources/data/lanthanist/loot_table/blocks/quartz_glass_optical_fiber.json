@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lanthanist:quartz_glass_optical_fiber"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "lanthanist:blocks/quartz_glass_optical_fiber"
+}

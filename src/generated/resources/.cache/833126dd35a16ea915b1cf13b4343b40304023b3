@@ -1,3 +1,3 @@
-// 1.21.1	2026-01-17T22:25:47.5516623	Tags for minecraft:block mod id lanthanist
-d2f6e06ff95ba10ed6ed4adaa294e583c14b7de9 data/minecraft/tags/block/mineable/pickaxe.json
-d2f6e06ff95ba10ed6ed4adaa294e583c14b7de9 data/minecraft/tags/block/needs_diamond_tool.json
+// 1.21.1	2026-12-30T17:43:59.0563351	Tags for minecraft:block mod id lanthanist
+c42f399ceaeda11a3a9125a9f76176f229400a9b data/minecraft/tags/block/mineable/pickaxe.json
+184a13ed8e57cc81c3af4a10d7fc48627616f775 data/minecraft/tags/block/needs_iron_tool.json

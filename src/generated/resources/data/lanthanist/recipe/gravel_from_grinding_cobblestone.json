@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "minecraft:cobblestone"
+  },
+  "light_per_tick": 20,
+  "result": {
+    "count": 1,
+    "id": "minecraft:gravel"
+  },
+  "time": 100
+}

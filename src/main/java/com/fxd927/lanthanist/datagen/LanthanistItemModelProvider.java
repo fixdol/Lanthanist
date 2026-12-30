@@ -1,5 +1,7 @@
 package com.fxd927.lanthanist.datagen;
 
+import net.minecraft.core.Holder;
+import net.minecraft.world.item.BlockItem;
 import com.fxd927.lanthanist.Lanthanist;
 import com.fxd927.lanthanist.registries.LanthanistItems;
 import net.minecraft.data.PackOutput;
@@ -13,12 +15,8 @@ public class LanthanistItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-        basicItem(LanthanistItems.CERIUM_INGOT.get());
-        basicItem(LanthanistItems.CERIUM_NUGGET.get());
-        basicItem(LanthanistItems.DYSPROSIUM_INGOT.get());
-        basicItem(LanthanistItems.DYSPROSIUM_NUGGET.get());
-        basicItem(LanthanistItems.LANTHANUM_INGOT.get());
-        basicItem(LanthanistItems.LANTHANUM_NUGGET.get());
-        basicItem(LanthanistItems.RAW_RARE_EARTH.get());
+        LanthanistItems.ITEMS.getEntries().stream().map(Holder::value)
+                .filter(item -> !(item instanceof BlockItem))
+                .forEach(this::basicItem);
     }
 }

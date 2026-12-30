@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "lanthanist:lanthanum_nugget"
+    }
+  },
+  "pattern": [
+    " N ",
+    "ICI",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:item_input_panel"
+  }
+}
