@@ -14,9 +14,11 @@ public class LightDecomposerMenu extends MachineMenu {
     public static final int DATA_TIME = 1;
     public static final int DATA_LIGHT = 2;
     public static final int DATA_CAPACITY = 3;
-    public static final int DATA_WAVELENGTH_LOW = 4;
-    public static final int DATA_WAVELENGTH_HIGH = 5;
-    public static final int DATA_COUNT = 6;
+    public static final int DATA_MIN_WAVELENGTH_LOW = 4;
+    public static final int DATA_MIN_WAVELENGTH_HIGH = 5;
+    public static final int DATA_MAX_WAVELENGTH_LOW = 6;
+    public static final int DATA_MAX_WAVELENGTH_HIGH = 7;
+    public static final int DATA_COUNT = 8;
 
     private final ContainerData data;
 
@@ -30,6 +32,7 @@ public class LightDecomposerMenu extends MachineMenu {
 
         addSlot(new SlotItemHandler(decomposer.getItems(), LightDecomposerBlockEntity.INPUT_SLOT, 56, 35));
         addSlot(new SlotItemHandler(decomposer.getItems(), LightDecomposerBlockEntity.OUTPUT_SLOT, 116, 35));
+        addSlot(new SlotItemHandler(decomposer.getItems(), LightDecomposerBlockEntity.SECOND_OUTPUT_SLOT, 146, 35));
         addPlayerSlots(inventory);
         addDataSlots(data);
     }
@@ -39,8 +42,9 @@ public class LightDecomposerMenu extends MachineMenu {
     }
 
     public Wavelength getWavelength() {
-        int nanometers = data.get(DATA_WAVELENGTH_LOW) | data.get(DATA_WAVELENGTH_HIGH) << 15;
-        return nanometers < Wavelength.MIN_NANOMETERS || nanometers > Wavelength.MAX_NANOMETERS ? Wavelength.WHITE : Wavelength.of(nanometers);
+        int min = data.get(DATA_MIN_WAVELENGTH_LOW) | data.get(DATA_MIN_WAVELENGTH_HIGH) << 15;
+        int max = data.get(DATA_MAX_WAVELENGTH_LOW) | data.get(DATA_MAX_WAVELENGTH_HIGH) << 15;
+        return min < Wavelength.MIN_NANOMETERS || max < min || max > Wavelength.MAX_NANOMETERS ? Wavelength.WHITE : Wavelength.range(min, max);
     }
 
     public int getCapacity() {

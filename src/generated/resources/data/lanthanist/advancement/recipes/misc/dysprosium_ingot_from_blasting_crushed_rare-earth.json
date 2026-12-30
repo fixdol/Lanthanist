@@ -18,6 +18,11 @@
       "trigger": "minecraft:recipe_unlocked"
     }
   },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "requirements": [
     [
       "has_the_recipe",

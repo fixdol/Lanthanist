@@ -1,13 +1,10 @@
 package com.fxd927.lanthanist.block;
 
 import com.fxd927.lanthanist.block.blockentity.LightAccumulatorBlockEntity;
-import com.fxd927.lanthanist.light.LightMessages;
 import com.fxd927.lanthanist.registries.LanthanistBlockEntityTypes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -23,7 +20,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 public class LightAccumulatorBlock extends BaseEntityBlock {
@@ -76,14 +72,5 @@ public class LightAccumulatorBlock extends BaseEntityBlock {
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide) return null;
         return createTickerHelper(type, LanthanistBlockEntityTypes.LIGHT_ACCUMULATOR.get(), LightAccumulatorBlockEntity::serverTick);
-    }
-
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof LightAccumulatorBlockEntity accumulator) {
-            LightMessages.sendContents(player, accumulator.getLightStorage(null));
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

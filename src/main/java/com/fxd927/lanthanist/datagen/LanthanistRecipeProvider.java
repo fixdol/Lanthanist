@@ -1,6 +1,7 @@
 package com.fxd927.lanthanist.datagen;
 
 import com.fxd927.lanthanist.Lanthanist;
+import com.fxd927.lanthanist.LanthanistFeatures;
 import com.fxd927.lanthanist.light.LightRequirement;
 import com.fxd927.lanthanist.light.Wavelength;
 import com.fxd927.lanthanist.recipe.LightRecipe;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.common.conditions.FalseCondition;
 
 import java.util.Arrays;
 import java.util.List;
@@ -43,6 +45,7 @@ public class LanthanistRecipeProvider extends RecipeProvider {
             Map.entry('Q', Ingredient.of(LanthanistBlocks.QUARTZ_GLASS)),
             Map.entry('R', Ingredient.of(Items.REDSTONE)),
             Map.entry('S', Ingredient.of(Items.FURNACE)),
+            Map.entry('T', Ingredient.of(LanthanistItems.PRISM)),
             Map.entry('U', Ingredient.of(Items.COPPER_INGOT)),
             Map.entry('Y', Ingredient.of(Items.GOLD_INGOT))
     );
@@ -73,8 +76,8 @@ public class LanthanistRecipeProvider extends RecipeProvider {
         shaped(output, LanthanistBlocks.BASIC_MACHINE_CASING_BLOCK, 1, lanthanum, "LLL", "LBL", "LLL");
         shaped(output, LanthanistItems.PHOTOTHERMAL_ELEMENT, 1, Items.COPPER_INGOT, "GGG", "OOO", "UUU");
         shaped(output, LanthanistItems.HEATING_PANEL, 1, lanthanum, "INI", "NPN", "INI");
-        shaped(output, LanthanistItems.LIGHT_PRESSURE_ELEMENT, 1, Items.GOLD_INGOT, "GGG", "YYY", "III");
-        shaped(output, LanthanistItems.ROTATION_PANEL, 1, lanthanum, "INI", "NAN", "INI");
+        shaped(output, LanthanistItems.PRISM, 1, lanthanum, " G ", "GLG", "GGG");
+        shaped(output, LanthanistItems.SPECTROSCOPY_PANEL, 1, LanthanistItems.PRISM, "INI", "NTN", "INI");
         shaped(output, LanthanistItems.LIGHT_INPUT_PANEL, 1, lanthanum, " N ", "IDI", " I ");
         shaped(output, LanthanistItems.LIGHT_OUTPUT_PANEL, 1, lanthanum, " I ", "IDI", " N ");
         shaped(output, LanthanistItems.ITEM_INPUT_PANEL, 1, lanthanum, " N ", "ICI", " I ");
@@ -83,24 +86,34 @@ public class LanthanistRecipeProvider extends RecipeProvider {
         smelting(output, Items.QUARTZ, LanthanistBlocks.QUARTZ_GLASS, 0.1F, 200);
 
         List<ItemLike> rareEarths = List.of(LanthanistItems.RAW_RARE_EARTH, LanthanistBlocks.RARE_EARTH_ORE, LanthanistBlocks.DEEPSLATE_RARE_EARTH_ORE);
-        LightRequirement blue = LightRequirement.of(Wavelength.of(450), 1);
+        LightRequirement anyLight = LightRequirement.any(4);
         for (ItemLike rareEarth : rareEarths) {
             smelting(output, rareEarth, dysprosium, 1.0F, 200);
             blasting(output, rareEarth, dysprosium, 1.0F, 100);
-            lightDecomposing(output, rareEarth, lanthanumDust, 1, blue, 200);
         }
-        lightDecomposing(output, LanthanistBlocks.RAW_RARE_EARTH_BLOCK, lanthanumDust, 9, blue, 1800);
 
-        smelting(output, LanthanistItems.CRUSHED_RARE_EARTH, dysprosium, 0.5F, 200);
-        blasting(output, LanthanistItems.CRUSHED_RARE_EARTH, dysprosium, 0.5F, 100);
-        lightDecomposing(output, LanthanistItems.CRUSHED_RARE_EARTH, lanthanumDust, 1, blue, 200);
-
+        lightDecomposing(output, "lanthanum_dust_from_light_decomposing_raw_rare-earth", Ingredient.of(LanthanistItems.RAW_RARE_EARTH), LanthanistMetals.DYSPROSIUM.dust().toStack(), new ItemStack(lanthanumDust), anyLight, 200);
+        Map<LanthanistMetals, Integer> wavelengths = Map.of(LanthanistMetals.YTTRIUM, 648, LanthanistMetals.NEODYMIUM, 625, LanthanistMetals.CERIUM, 602, LanthanistMetals.SAMARIUM, 558);
+        wavelengths.forEach((metal, nanometers) -> lightDecomposing(output, metal.id() + "_dust_from_light_decomposing_raw_rare-earth", Ingredient.of(LanthanistItems.RAW_RARE_EARTH),
+                LanthanistMetals.DYSPROSIUM.dust().toStack(), metal.dust().toStack(), LightRequirement.exactly(Wavelength.of(nanometers), 1), 200));
+        lightDecomposing(output, "dysprosium_dust_from_light_decomposing_raw_rare-earth", Ingredient.of(LanthanistItems.RAW_RARE_EARTH), LanthanistMetals.DYSPROSIUM.dust(), 2, LightRequirement.exactly(Wavelength.of(580), 1), 200);
+        lightDecomposing(output, "lanthanum_dust_from_light_decomposing_raw_rare-earth_535", Ingredient.of(LanthanistItems.RAW_RARE_EARTH), LanthanistMetals.DYSPROSIUM.dust().toStack(), new ItemStack(lanthanumDust, 2), LightRequirement.exactly(Wavelength.of(535), 1), 200);
         bleaching(output);
-        grinding(output, rareEarths);
+
+        grinding(LanthanistFeatures.GRINDING ? output : output.withConditions(FalseCondition.INSTANCE), rareEarths);
     }
 
     private static void grinding(RecipeOutput output, List<ItemLike> rareEarths) {
+        ItemLike dysprosium = LanthanistMetals.DYSPROSIUM.ingot();
+        ItemLike lanthanum = LanthanistMetals.LANTHANUM.ingot();
+        shaped(output, LanthanistItems.LIGHT_PRESSURE_ELEMENT, 1, Items.GOLD_INGOT, "GGG", "YYY", "III");
+        shaped(output, LanthanistItems.ROTATION_PANEL, 1, lanthanum, "INI", "NAN", "INI");
+        smelting(output, LanthanistItems.CRUSHED_RARE_EARTH, dysprosium, 0.5F, 200);
+        blasting(output, LanthanistItems.CRUSHED_RARE_EARTH, dysprosium, 0.5F, 100);
+        lightDecomposing(output, LanthanistItems.CRUSHED_RARE_EARTH, LanthanistMetals.LANTHANUM.dust(), 1, LightRequirement.of(Wavelength.WHITE, 4), 200);
+
         for (ItemLike rareEarth : rareEarths) grinding(output, rareEarth, LanthanistItems.CRUSHED_RARE_EARTH, 2, 200);
+        grinding(output, LanthanistBlocks.RAW_RARE_EARTH_BLOCK, LanthanistItems.CRUSHED_RARE_EARTH, 18, 1800);
         for (LanthanistMetals metal : LanthanistMetals.values()) grinding(output, metal.ingot(), metal.dust(), 1, 100);
         grinding(output, Items.COBBLESTONE, Items.GRAVEL, 1, 100);
         grinding(output, Items.GRAVEL, Items.SAND, 1, 100);
@@ -113,7 +126,7 @@ public class LanthanistRecipeProvider extends RecipeProvider {
 
     private static void grinding(RecipeOutput output, ItemLike ingredient, ItemLike result, int count, int time) {
         output.accept(conversionId(result, "grinding", ingredient),
-                new LightRecipe(LanthanistRecipes.GRINDING, Ingredient.of(ingredient), new ItemStack(result, count), LightRequirement.any(20), time), null);
+                new LightRecipe(LanthanistRecipes.GRINDING, Ingredient.of(ingredient), LightRequirement.any(20), time, new ItemStack(result, count)), null);
     }
 
     private static void bleaching(RecipeOutput output) {
@@ -197,7 +210,11 @@ public class LanthanistRecipeProvider extends RecipeProvider {
     }
 
     private static void lightDecomposing(RecipeOutput output, String name, Ingredient ingredient, ItemLike result, int count, LightRequirement light, int time) {
-        output.accept(id(name), new LightRecipe(LanthanistRecipes.LIGHT_DECOMPOSING, ingredient, new ItemStack(result, count), light, time), null);
+        output.accept(id(name), new LightRecipe(LanthanistRecipes.LIGHT_DECOMPOSING, ingredient, light, time, new ItemStack(result, count)), null);
+    }
+
+    private static void lightDecomposing(RecipeOutput output, String name, Ingredient ingredient, ItemStack result, ItemStack secondResult, LightRequirement light, int time) {
+        output.accept(id(name), new LightRecipe(LanthanistRecipes.LIGHT_DECOMPOSING, ingredient, light, time, result, secondResult), null);
     }
 
     private static ResourceLocation conversionId(ItemLike result, String method, ItemLike ingredient) {

@@ -29,6 +29,7 @@ import java.util.List;
 public class LightRecipeCategory implements IRecipeCategory<RecipeHolder<LightRecipe>> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Lanthanist.MODID, "textures/gui/container/light_decomposer.png");
     private static final int WIDTH = 126;
+    private static final int SECOND_RESULT_WIDTH = 30;
     private static final int HEIGHT = 58;
     private static final int LIGHT_X = 4;
     private static final int LIGHT_Y = 4;
@@ -48,7 +49,7 @@ public class LightRecipeCategory implements IRecipeCategory<RecipeHolder<LightRe
     public LightRecipeCategory(IGuiHelper guiHelper, LightRecipeType kind, Component title, ItemLike icon) {
         this.kind = kind;
         this.title = title;
-        background = guiHelper.createDrawable(TEXTURE, 14, 14, WIDTH, HEIGHT);
+        background = guiHelper.createDrawable(TEXTURE, 14, 14, WIDTH + SECOND_RESULT_WIDTH * (kind.maxResults() - 1), HEIGHT);
         this.icon = guiHelper.createDrawableItemStack(new ItemStack(icon));
         IDrawableStatic lightDrawable = guiHelper.createDrawable(TEXTURE, 176, 16, LIGHT_WIDTH, LIGHT_HEIGHT);
         light = guiHelper.createAnimatedDrawable(lightDrawable, ANIMATION_TICKS, IDrawableAnimated.StartDirection.TOP, true);
@@ -84,6 +85,7 @@ public class LightRecipeCategory implements IRecipeCategory<RecipeHolder<LightRe
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<LightRecipe> holder, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 42, 21).addIngredients(holder.value().ingredient());
         builder.addSlot(RecipeIngredientRole.OUTPUT, 102, 21).addItemStack(holder.value().result());
+        holder.value().secondResult().ifPresent(second -> builder.addSlot(RecipeIngredientRole.OUTPUT, 132, 21).addItemStack(second));
     }
 
     @Override

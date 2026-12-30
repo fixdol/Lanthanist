@@ -1,23 +1,11 @@
-// 1.21.1	2026-12-30T17:43:59.0625376	Item Models: lanthanist
-1bfa41b8fecf3404f16b1d819a6635c6b991cdf0 assets/lanthanist/models/item/cerium_dust.json
+// 1.21.1	2026-12-30T12:47:59.8596649	Item Models: lanthanist
 ee2d22a374e80cb6ca611c3c9c0de2164b7bc8db assets/lanthanist/models/item/cerium_ingot.json
 9ed08ffa0a54aab415d1c2323baed2dff43547b4 assets/lanthanist/models/item/cerium_nugget.json
-7848009756d0765ef185af82924f4f079c0ced71 assets/lanthanist/models/item/crushed_rare-earth.json
-e7246392a66274aad73111cd43a87e08ee769ddd assets/lanthanist/models/item/dysprosium_dust.json
 e2b3671178dec9624ccfa7fc80228ddcaba15fe8 assets/lanthanist/models/item/dysprosium_ingot.json
 6b9733b5d6b82ea6e78a9621977a89774b97b820 assets/lanthanist/models/item/dysprosium_nugget.json
-81a3a8691b8b08ef657a152b21f06eaaf76e4b78 assets/lanthanist/models/item/erbium_dust.json
 659a35f3c0536199f3dce3faeae7e99f505554c8 assets/lanthanist/models/item/erbium_ingot.json
-4d20fd60fb12279601ceca7129c451f067b5a4c0 assets/lanthanist/models/item/erbium_nugget.json
-52583e116456701d6e4e2a20e316808429f31805 assets/lanthanist/models/item/heating_panel.json
-6441436cbf6276135d76b8436501d9c9a0b98351 assets/lanthanist/models/item/item_input_panel.json
-59a934704488b4db4c303a6984e1de137dd2a89b assets/lanthanist/models/item/item_output_panel.json
-03ca25f9f4f61d59f3480447669e39f577785696 assets/lanthanist/models/item/lanthanum_dust.json
+4971579249a8a79b97ae8cf876b77471bfca8b50 assets/lanthanist/models/item/input_panel.json
 18d5d08d66440977d2dbb6f6bfb01134ba919a94 assets/lanthanist/models/item/lanthanum_ingot.json
 831056bc66a355e06c76d1114edf23de29292766 assets/lanthanist/models/item/lanthanum_nugget.json
-5cdbb976727047912857dc5c1d1ee18069242717 assets/lanthanist/models/item/light_input_panel.json
-7b585f5424204248787d57f697915a231bc8bfde assets/lanthanist/models/item/light_output_panel.json
-a2e74ce25ad162ea1877db4bdba3bde256cd9dad assets/lanthanist/models/item/light_pressure_element.json
-6c47994174c566aafde4cc299795a01e7d36e216 assets/lanthanist/models/item/photothermal_element.json
+7beb6ec9aae74ae505cdea97b2373feb500289e6 assets/lanthanist/models/item/output_panel.json
 762057175e45183d7ce8766cf39f0d1710ae471d assets/lanthanist/models/item/raw_rare-earth.json
-4a79efc8a2382ea21d3521784ac5b607a6a19350 assets/lanthanist/models/item/rotation_panel.json

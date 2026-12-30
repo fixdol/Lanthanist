@@ -1,0 +1,17 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "lanthanist:yttrium_ingot"
+  },
+  "light_per_tick": 20,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:yttrium_dust"
+  },
+  "time": 100
+}

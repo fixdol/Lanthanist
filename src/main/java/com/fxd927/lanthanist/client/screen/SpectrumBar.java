@@ -29,6 +29,13 @@ public final class SpectrumBar {
         }
         for (Wavelength wavelength : wavelengths) {
             if (wavelength.isWhite()) continue;
+            if (wavelength.isRange()) {
+                int start = left + positionOf(wavelength.min());
+                int width = Math.max(1, positionOf(wavelength.max()) - positionOf(wavelength.min()));
+                guiGraphics.fill(start - 1, top - 2, start + width + 1, bottom + 2, 0xFFFFFFFF);
+                renderSwatch(guiGraphics, start, top - 1, width, HEIGHT + 2, wavelength);
+                continue;
+            }
             int x = left + positionOf(wavelength.nanometers());
             guiGraphics.fill(x - 2, top - 2, x + 3, bottom + 2, 0xFFFFFFFF);
             guiGraphics.fill(x - 1, top - 1, x + 2, bottom + 1, OPAQUE | wavelength.color());
@@ -36,6 +43,15 @@ public final class SpectrumBar {
         renderLabel(guiGraphics, font, left, bottom, 340, "ultraviolet");
         renderLabel(guiGraphics, font, left, bottom, 580, "visible");
         renderLabel(guiGraphics, font, left, bottom, 840, "infrared");
+    }
+
+    public static void renderSwatch(GuiGraphics guiGraphics, int left, int top, int width, int height, Wavelength wavelength) {
+        for (int x = 0; x < width; x++) {
+            int color = wavelength.isRange()
+                    ? Wavelength.of(wavelength.min() + (wavelength.max() - wavelength.min()) * x / Math.max(1, width - 1)).color()
+                    : wavelength.color();
+            guiGraphics.fill(left + x, top, left + x + 1, top + height, OPAQUE | color);
+        }
     }
 
     public static int nanometersAt(double x) {

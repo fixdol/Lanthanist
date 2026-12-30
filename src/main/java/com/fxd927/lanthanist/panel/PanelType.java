@@ -16,8 +16,9 @@ public enum PanelType {
     ITEM_INPUT(() -> LanthanistItems.ITEM_INPUT_PANEL.get(), "item_input_panel"),
     ITEM_OUTPUT(() -> LanthanistItems.ITEM_OUTPUT_PANEL.get(), "item_output_panel"),
     HEATING(() -> LanthanistItems.HEATING_PANEL.get(), "heating_panel", "heating_panel_on"),
+    SPECTROSCOPY(() -> LanthanistItems.SPECTROSCOPY_PANEL.get(), "spectroscopy_panel", "spectroscopy_panel_on"),
     ROTATION(() -> LanthanistItems.ROTATION_PANEL.get(), "rotation_panel", "rotation_panel_on"),
-    CERIUM(() -> LanthanistMetals.CERIUM.ingot().get(), "cerium_block"),
+    NEODYMIUM(() -> LanthanistMetals.NEODYMIUM.ingot().get(), "neodymium_block"),
     DYSPROSIUM(() -> LanthanistMetals.DYSPROSIUM.ingot().get(), "dysprosium_block"),
     LANTHANUM(() -> LanthanistMetals.LANTHANUM.ingot().get(), "lanthanum_block");
 

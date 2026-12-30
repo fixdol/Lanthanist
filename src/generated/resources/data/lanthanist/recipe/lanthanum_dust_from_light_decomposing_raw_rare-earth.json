@@ -3,11 +3,14 @@
   "ingredient": {
     "item": "lanthanist:raw_rare-earth"
   },
-  "light_per_tick": 1,
+  "light_per_tick": 4,
   "result": {
+    "count": 1,
+    "id": "lanthanist:dysprosium_dust"
+  },
+  "second_result": {
     "count": 1,
     "id": "lanthanist:lanthanum_dust"
   },
-  "time": 200,
-  "wavelength": "450"
+  "time": 200
 }

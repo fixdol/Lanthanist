@@ -17,7 +17,22 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 
-public record LightRecipe(LightRecipeType kind, Ingredient ingredient, ItemStack result, LightRequirement light, int time) implements Recipe<SingleRecipeInput> {
+import java.util.List;
+import java.util.Optional;
+
+public record LightRecipe(LightRecipeType kind, Ingredient ingredient, ItemStack result, Optional<ItemStack> secondResult, LightRequirement light, int time) implements Recipe<SingleRecipeInput> {
+    public LightRecipe(LightRecipeType kind, Ingredient ingredient, LightRequirement light, int time, ItemStack result) {
+        this(kind, ingredient, result, Optional.empty(), light, time);
+    }
+
+    public LightRecipe(LightRecipeType kind, Ingredient ingredient, LightRequirement light, int time, ItemStack result, ItemStack secondResult) {
+        this(kind, ingredient, result, Optional.of(secondResult), light, time);
+    }
+
+    public List<ItemStack> results() {
+        return secondResult.map(second -> List.of(result, second)).orElseGet(() -> List.of(result));
+    }
+
     @Override
     public boolean matches(SingleRecipeInput input, Level level) {
         return ingredient.test(input.item());
@@ -63,18 +78,20 @@ public record LightRecipe(LightRecipeType kind, Ingredient ingredient, ItemStack
         private final StreamCodec<RegistryFriendlyByteBuf, LightRecipe> streamCodec;
 
         public Serializer(LightRecipeType kind) {
-            this.codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
+            this.codec = RecordCodecBuilder.<LightRecipe>mapCodec(instance -> instance.group(
                     Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(LightRecipe::ingredient),
                     ItemStack.STRICT_CODEC.fieldOf("result").forGetter(LightRecipe::result),
+                    ItemStack.STRICT_CODEC.optionalFieldOf("second_result").forGetter(LightRecipe::secondResult),
                     LightRequirement.CODEC.forGetter(LightRecipe::light),
                     ExtraCodecs.POSITIVE_INT.fieldOf("time").forGetter(LightRecipe::time)
-            ).apply(instance, (ingredient, result, light, time) -> new LightRecipe(kind, ingredient, result, light, time)));
+            ).apply(instance, (ingredient, result, second, light, time) -> new LightRecipe(kind, ingredient, result, second, light, time))).validate(kind::validate);
             this.streamCodec = StreamCodec.composite(
                     Ingredient.CONTENTS_STREAM_CODEC, LightRecipe::ingredient,
                     ItemStack.STREAM_CODEC, LightRecipe::result,
+                    ItemStack.STREAM_CODEC.apply(ByteBufCodecs::optional), LightRecipe::secondResult,
                     LightRequirement.STREAM_CODEC, LightRecipe::light,
                     ByteBufCodecs.VAR_INT, LightRecipe::time,
-                    (ingredient, result, light, time) -> new LightRecipe(kind, ingredient, result, light, time)
+                    (ingredient, result, second, light, time) -> new LightRecipe(kind, ingredient, result, second, light, time)
             );
         }
 

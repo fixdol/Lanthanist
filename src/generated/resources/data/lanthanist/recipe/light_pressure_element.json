@@ -12,6 +12,11 @@
       "item": "minecraft:gold_ingot"
     }
   },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "pattern": [
     "GGG",
     "YYY",

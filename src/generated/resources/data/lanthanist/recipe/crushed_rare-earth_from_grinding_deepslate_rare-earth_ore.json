@@ -4,6 +4,11 @@
     "item": "lanthanist:deepslate_rare-earth_ore"
   },
   "light_per_tick": 20,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "result": {
     "count": 2,
     "id": "lanthanist:crushed_rare-earth"

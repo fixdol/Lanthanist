@@ -96,7 +96,7 @@ public class LightMeterScreen extends AbstractContainerScreen<LightMeterMenu> {
             for (LightReading.Entry entry : reading.entries()) {
                 Wavelength wavelength = entry.wavelength();
                 guiGraphics.fill(left + 5, y, left + 15, y + 18, 0xFFFFFFFF);
-                guiGraphics.fill(left + 6, y + 1, left + 14, y + 17, OPAQUE | wavelength.color());
+                SpectrumBar.renderSwatch(guiGraphics, left + 6, y + 1, 8, 16, wavelength);
                 guiGraphics.drawString(font, wavelength.getDisplayName(), left + 20, y, NAME_COLOR, false);
                 guiGraphics.drawString(font, entry.amount(), right - 6 - font.width(entry.amount()), y, AMOUNT_COLOR, false);
                 guiGraphics.drawString(font, wavelength.getBandName(), left + 20, y + LINE_HEIGHT - 1, DETAIL_COLOR, false);

@@ -29,10 +29,13 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 public class LightDecomposerBlockEntity extends BlockEntity implements ILightStorageProvider, MenuProvider {
     public static final int INPUT_SLOT = 0;
     public static final int OUTPUT_SLOT = 1;
-    public static final int SLOT_COUNT = 2;
+    public static final int SECOND_OUTPUT_SLOT = 2;
+    public static final int SLOT_COUNT = 3;
 
     private static final int CAPACITY = 10_000;
     private static final int MAX_RECEIVE = 1000;
@@ -53,7 +56,8 @@ public class LightDecomposerBlockEntity extends BlockEntity implements ILightSto
     private final LightStorage storage = new LightStorage(CAPACITY, MAX_RECEIVE, 0, this::isUsable) {
         @Override
         protected int getDisposableAmount() {
-            return currentRecipe == null ? 0 : getLeftoverOf(currentRecipe.light(), 1);
+            if (currentRecipe != null) return getLeftoverOf(currentRecipe.light(), 1);
+            return hasRecipe() ? capacity : 0;
         }
 
         @Override
@@ -70,8 +74,10 @@ public class LightDecomposerBlockEntity extends BlockEntity implements ILightSto
                 case LightDecomposerMenu.DATA_TIME -> time;
                 case LightDecomposerMenu.DATA_LIGHT -> storage.getLightStored();
                 case LightDecomposerMenu.DATA_CAPACITY -> storage.getMaxLightStored();
-                case LightDecomposerMenu.DATA_WAVELENGTH_LOW -> storage.getWavelength().nanometers() & 0x7FFF;
-                case LightDecomposerMenu.DATA_WAVELENGTH_HIGH -> storage.getWavelength().nanometers() >> 15;
+                case LightDecomposerMenu.DATA_MIN_WAVELENGTH_LOW -> storage.getWavelength().min() & 0x7FFF;
+                case LightDecomposerMenu.DATA_MIN_WAVELENGTH_HIGH -> storage.getWavelength().min() >> 15;
+                case LightDecomposerMenu.DATA_MAX_WAVELENGTH_LOW -> storage.getWavelength().max() & 0x7FFF;
+                case LightDecomposerMenu.DATA_MAX_WAVELENGTH_HIGH -> storage.getWavelength().max() >> 15;
                 default -> 0;
             };
         }
@@ -110,7 +116,7 @@ public class LightDecomposerBlockEntity extends BlockEntity implements ILightSto
     }
 
     private boolean process() {
-        LightRecipe recipe = LanthanistRecipes.LIGHT_DECOMPOSING.find(level, items.getStackInSlot(INPUT_SLOT));
+        LightRecipe recipe = LanthanistRecipes.LIGHT_DECOMPOSING.find(level, items.getStackInSlot(INPUT_SLOT), storage.getWavelength());
         if (recipe == null) {
             currentRecipe = null;
             time = 0;
@@ -121,7 +127,7 @@ public class LightDecomposerBlockEntity extends BlockEntity implements ILightSto
         currentRecipe = recipe;
         time = recipe.time();
 
-        if (!canOutput(recipe.result())) return false;
+        if (!canOutput(recipe.results())) return false;
         if (!storage.consumeLight(recipe.light(), 1)) return false;
 
         progress++;
@@ -139,22 +145,34 @@ public class LightDecomposerBlockEntity extends BlockEntity implements ILightSto
         setChanged();
     }
 
-    private boolean canOutput(ItemStack result) {
-        ItemStack output = items.getStackInSlot(OUTPUT_SLOT);
-        return output.isEmpty() || ItemStack.isSameItemSameComponents(output, result)
-                && output.getCount() + result.getCount() <= output.getMaxStackSize();
+    private boolean canOutput(List<ItemStack> results) {
+        for (int i = 0; i < results.size(); i++) {
+            ItemStack output = items.getStackInSlot(OUTPUT_SLOT + i);
+            ItemStack result = results.get(i);
+            if (output.isEmpty()) continue;
+            if (!ItemStack.isSameItemSameComponents(output, result)) return false;
+            if (output.getCount() + result.getCount() > output.getMaxStackSize()) return false;
+        }
+        return true;
     }
 
     private void finish(LightRecipe recipe) {
-        ItemStack output = items.getStackInSlot(OUTPUT_SLOT);
-        int count = output.getCount() + recipe.result().getCount();
-        items.setStackInSlot(OUTPUT_SLOT, recipe.result().copyWithCount(count));
+        List<ItemStack> results = recipe.results();
+        for (int i = 0; i < results.size(); i++) {
+            int slot = OUTPUT_SLOT + i;
+            int count = items.getStackInSlot(slot).getCount() + results.get(i).getCount();
+            items.setStackInSlot(slot, results.get(i).copyWithCount(count));
+        }
         items.extractItem(INPUT_SLOT, 1, false);
     }
 
+    private boolean hasRecipe() {
+        return LanthanistRecipes.LIGHT_DECOMPOSING.find(level, items.getStackInSlot(INPUT_SLOT)) != null;
+    }
+
     private boolean isUsable(Wavelength wavelength) {
-        if (currentRecipe != null) return currentRecipe.light().accepts(wavelength);
         if (level == null) return false;
+        if (hasRecipe()) return LanthanistRecipes.LIGHT_DECOMPOSING.find(level, items.getStackInSlot(INPUT_SLOT), wavelength) != null;
         return LanthanistRecipes.LIGHT_DECOMPOSING.all(level).stream()
                 .anyMatch(holder -> holder.value().light().accepts(wavelength));
     }
@@ -193,7 +211,9 @@ public class LightDecomposerBlockEntity extends BlockEntity implements ILightSto
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        items.deserializeNBT(registries, tag.getCompound("items"));
+        CompoundTag itemsTag = tag.getCompound("items").copy();
+        itemsTag.putInt("Size", SLOT_COUNT);
+        items.deserializeNBT(registries, itemsTag);
         storage.deserializeNBT(registries, tag.getCompound("light"));
         progress = tag.getInt("progress");
     }
@@ -216,7 +236,7 @@ public class LightDecomposerBlockEntity extends BlockEntity implements ILightSto
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return slot == OUTPUT_SLOT ? items.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
+            return slot != INPUT_SLOT ? items.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
         }
 
         @Override

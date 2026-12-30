@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
@@ -60,7 +61,9 @@ public class LightDecomposerScreen extends AbstractContainerScreen<LightDecompos
         super.renderLabels(guiGraphics, mouseX, mouseY);
         guiGraphics.drawString(font, Component.translatable("gui.lanthanist.current_light", getLightName()), TEXT_X, CURRENT_LIGHT_Y, TEXT_COLOR, false);
 
-        LightRecipe recipe = LanthanistRecipes.LIGHT_DECOMPOSING.find(minecraft.level, menu.getSlot(LightDecomposerBlockEntity.INPUT_SLOT).getItem());
+        ItemStack input = menu.getSlot(LightDecomposerBlockEntity.INPUT_SLOT).getItem();
+        LightRecipe recipe = LanthanistRecipes.LIGHT_DECOMPOSING.find(minecraft.level, input, menu.getWavelength());
+        if (recipe == null) recipe = LanthanistRecipes.LIGHT_DECOMPOSING.find(minecraft.level, input);
         if (recipe == null) return;
         boolean usable = menu.getLight() <= 0 || recipe.light().accepts(menu.getWavelength());
         guiGraphics.drawString(font, Component.translatable("gui.lanthanist.required_light", recipe.light().getDisplayName()), TEXT_X, REQUIRED_LIGHT_Y, usable ? TEXT_COLOR : WRONG_COLOR, false);

@@ -1,6 +1,7 @@
 package com.fxd927.lanthanist;
 
 import com.fxd927.lanthanist.capabilities.LanthanistCapabilities;
+import com.fxd927.lanthanist.client.PanelOverlay;
 import com.fxd927.lanthanist.client.renderer.BasicMachineCasingRenderer;
 import com.fxd927.lanthanist.client.screen.CreativeLightSourceScreen;
 import com.fxd927.lanthanist.client.screen.LightDecomposerScreen;
@@ -19,6 +20,9 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -77,6 +81,12 @@ public class Lanthanist
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event)
         {
             event.registerBlockEntityRenderer(LanthanistBlockEntityTypes.BASIC_MACHINE_CASING.get(), BasicMachineCasingRenderer::new);
+        }
+
+        @SubscribeEvent
+        public static void registerGuiLayers(RegisterGuiLayersEvent event)
+        {
+            event.registerAbove(VanillaGuiLayers.CROSSHAIR, ResourceLocation.fromNamespaceAndPath(MODID, "panel_overlay"), PanelOverlay::render);
         }
 
         @SubscribeEvent

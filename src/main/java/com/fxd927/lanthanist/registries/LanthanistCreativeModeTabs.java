@@ -1,6 +1,7 @@
 package com.fxd927.lanthanist.registries;
 
 import com.fxd927.lanthanist.Lanthanist;
+import com.fxd927.lanthanist.LanthanistFeatures;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -24,7 +25,7 @@ public class LanthanistCreativeModeTabs {
 
     private static void addItems(CreativeModeTab.Output output, boolean blocks){
         LanthanistItems.ITEMS.getEntries().stream()
-                .filter(item -> item.get() instanceof BlockItem == blocks)
+                .filter(item -> item.get() instanceof BlockItem == blocks && LanthanistFeatures.isVisible(item.get()))
                 .forEach(item -> output.accept(item.get()));
     }
 

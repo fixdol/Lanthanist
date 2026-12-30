@@ -8,10 +8,13 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import java.util.Locale;
 
 public enum LanthanistMetals {
-    CERIUM,
+    NEODYMIUM,
     DYSPROSIUM,
     ERBIUM,
-    LANTHANUM;
+    LANTHANUM,
+    CERIUM,
+    SAMARIUM,
+    YTTRIUM;
 
     private final String id = name().toLowerCase(Locale.ROOT);
     private final DeferredItem<Item> ingot = LanthanistItems.ITEMS.registerSimpleItem(id + "_ingot");

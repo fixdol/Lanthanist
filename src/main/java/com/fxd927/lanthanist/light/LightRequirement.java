@@ -40,16 +40,16 @@ public record LightRequirement(Optional<Wavelength> wavelength, boolean exact, i
     }
 
     public int costOf(Wavelength supplied) {
-        if (wavelength.isEmpty() || wavelength.get().equals(supplied)) return lightPerTick;
-        return allowsWhite() && supplied.isWhite() ? lightPerTick * Wavelength.WHITE_COST : UNUSABLE;
+        if (wavelength.isEmpty()) return lightPerTick;
+        Wavelength required = wavelength.get();
+        if (required.equals(supplied) || required.includes(supplied)) return lightPerTick;
+        if (exact) return UNUSABLE;
+        if (supplied.isWhite()) return lightPerTick * Wavelength.WHITE_COST;
+        return supplied.includes(required) ? lightPerTick * Wavelength.RANGE_COST : UNUSABLE;
     }
 
     public boolean accepts(Wavelength supplied) {
         return costOf(supplied) != UNUSABLE;
-    }
-
-    public boolean allowsWhite() {
-        return !exact;
     }
 
     public Component getDisplayName() {

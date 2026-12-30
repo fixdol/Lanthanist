@@ -12,9 +12,12 @@
     "lanthanist:creative_light_source",
     "lanthanist:basic_machine_casing",
     "lanthanist:light_decomposer",
-    "lanthanist:cerium_block",
+    "lanthanist:neodymium_block",
     "lanthanist:dysprosium_block",
     "lanthanist:erbium_block",
-    "lanthanist:lanthanum_block"
+    "lanthanist:lanthanum_block",
+    "lanthanist:cerium_block",
+    "lanthanist:samarium_block",
+    "lanthanist:yttrium_block"
   ]
 }

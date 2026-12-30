@@ -52,6 +52,10 @@ public class LightStorage implements ILightStorage, INBTSerializable<CompoundTag
         return insert(generated, toGenerate, false);
     }
 
+    public void clear() {
+        if (amount > 0) remove(amount);
+    }
+
     public boolean consumeLight(LightRequirement requirement, int multiplier) {
         int cost = requirement.costOf(wavelength);
         if (cost == LightRequirement.UNUSABLE || (long) cost * multiplier > amount) return false;

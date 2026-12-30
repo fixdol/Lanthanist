@@ -12,6 +12,11 @@
       "item": "lanthanist:lanthanum_nugget"
     }
   },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "pattern": [
     "INI",
     "NAN",

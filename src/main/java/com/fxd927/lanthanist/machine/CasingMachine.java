@@ -34,6 +34,13 @@ public enum CasingMachine {
             LightRecipe recipe = LanthanistRecipes.GRINDING.find(level, stack);
             return recipe == null ? null : new Process(recipe.result(), recipe.time(), recipe.light());
         }
+    },
+    SPECTROSCOPE(PanelType.SPECTROSCOPY) {
+        @Override
+        @Nullable
+        public Process find(Level level, ItemStack stack) {
+            return null;
+        }
     };
 
     public record Process(ItemStack result, int time, LightRequirement light) {

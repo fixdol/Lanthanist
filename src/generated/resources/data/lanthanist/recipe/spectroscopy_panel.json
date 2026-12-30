@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "lanthanist:lanthanum_nugget"
+    },
+    "T": {
+      "item": "lanthanist:prism"
+    }
+  },
+  "pattern": [
+    "INI",
+    "NTN",
+    "INI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:spectroscopy_panel"
+  }
+}

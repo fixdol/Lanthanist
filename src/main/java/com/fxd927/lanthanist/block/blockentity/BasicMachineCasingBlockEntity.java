@@ -6,6 +6,7 @@ import com.fxd927.lanthanist.item.SidedItemHandler;
 import com.fxd927.lanthanist.light.ILightStorage;
 import com.fxd927.lanthanist.light.ILightStorageProvider;
 import com.fxd927.lanthanist.light.LightRequirement;
+import com.fxd927.lanthanist.light.LightSplit;
 import com.fxd927.lanthanist.light.LightStorage;
 import com.fxd927.lanthanist.light.LightTransfer;
 import com.fxd927.lanthanist.light.SidedLightStorage;
@@ -34,9 +35,13 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 public class BasicMachineCasingBlockEntity extends BlockEntity implements ILightStorageProvider {
     private static final int INPUT_SLOT = 0;
@@ -47,7 +52,9 @@ public class BasicMachineCasingBlockEntity extends BlockEntity implements ILight
     private static final int MAX_RECEIVE = 1000;
     private static final int MAX_EXTRACT = 100;
     private static final int EJECT_INTERVAL = 8;
+    private static final int SPLIT_PER_PANEL = 25;
     private static final int ACTIVE_DURATION = 20;
+
 
     private final Map<Direction, ItemStack> panels = new EnumMap<>(Direction.class);
     private final LightStorage storage = new LightStorage(CAPACITY, MAX_RECEIVE, MAX_EXTRACT, this::isUsable) {
@@ -61,8 +68,10 @@ public class BasicMachineCasingBlockEntity extends BlockEntity implements ILight
             setChanged();
         }
     };
+    private final List<LightStorage> splitLights = Stream.generate(this::createSplitLight).limit(LightSplit.PARTS).toList();
     private final ILightStorage lightInput = SidedLightStorage.input(storage);
     private final ILightStorage lightOutput = SidedLightStorage.output(storage);
+    private final List<SidedLightStorage> splitOutputs = splitLights.stream().map(SidedLightStorage::output).toList();
     private final AdjacentCapability<ILightStorage> adjacentLight = new AdjacentCapability<>(LanthanistCapabilities.LightStorage.BLOCK);
     private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
         @Override
@@ -91,6 +100,7 @@ public class BasicMachineCasingBlockEntity extends BlockEntity implements ILight
     private int progress;
     @Nullable
     private LightRequirement currentLight;
+    private LightSplit lightSplit = LightSplit.WHITE;
     private int activeTicks;
     private boolean active;
 
@@ -101,12 +111,13 @@ public class BasicMachineCasingBlockEntity extends BlockEntity implements ILight
     public static void serverTick(Level level, BlockPos pos, BlockState state, BasicMachineCasingBlockEntity be) {
         if (!(level instanceof ServerLevel serverLevel)) return;
 
-        be.updateActive(be.process(serverLevel));
+        be.updateActive(be.isSpectroscope() ? be.split() : be.process(serverLevel));
         be.ejectLight(serverLevel);
         if (level.getGameTime() % EJECT_INTERVAL == 0) be.ejectItems(serverLevel);
     }
 
     private boolean isUsable(Wavelength wavelength) {
+        if (isSpectroscope()) return LightSplit.of(wavelength) != null;
         return currentLight == null || currentLight.accepts(wavelength);
     }
 
@@ -132,6 +143,62 @@ public class BasicMachineCasingBlockEntity extends BlockEntity implements ILight
         }
         setChanged();
         return true;
+    }
+
+    private LightStorage createSplitLight() {
+        return new LightStorage(CAPACITY, 0, MAX_EXTRACT) {
+            @Override
+            protected int getDisposableAmount() {
+                return capacity;
+            }
+
+            @Override
+            protected void onChanged() {
+                setChanged();
+            }
+        };
+    }
+
+    private boolean split() {
+        progress = 0;
+        updateLightSplit();
+        currentLight = lightSplit.requirement();
+        if (getLightOutputs().size() != LightSplit.PARTS) return false;
+
+        List<Wavelength> outputs = lightSplit.outputs();
+        int space = IntStream.range(0, LightSplit.PARTS).map(i -> CAPACITY - splitLights.get(i).getLightStored(outputs.get(i))).max().orElse(0);
+        int available = storage.getLightStored(lightSplit.input()) / LightSplit.PARTS;
+        int split = Math.min(Math.min(available, space), SPLIT_PER_PANEL * countPropertyPanels());
+        if (split <= 0 || !storage.consumeLight(currentLight, split)) return false;
+        for (int i = 0; i < LightSplit.PARTS; i++) {
+            splitLights.get(i).generateLight(outputs.get(i), split);
+        }
+        return true;
+    }
+
+    private void updateLightSplit() {
+        LightSplit stored = storage.getLightStored() > 0 ? LightSplit.of(storage.getWavelength()) : null;
+        if (stored == null || stored == lightSplit) return;
+        lightSplit = stored;
+        splitLights.forEach(LightStorage::clear);
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    public boolean isSpectroscope() {
+        return machine == CasingMachine.SPECTROSCOPE;
+    }
+
+    public List<Direction> getLightOutputs() {
+        return Arrays.stream(Direction.values()).filter(direction -> getPanelType(direction) == PanelType.LIGHT_OUTPUT).toList();
+    }
+
+    public int getSplitIndex(Direction side) {
+        List<Direction> outputs = getLightOutputs();
+        return isSpectroscope() && outputs.size() == LightSplit.PARTS ? outputs.indexOf(side) : -1;
+    }
+
+    public LightSplit getLightSplit() {
+        return lightSplit;
     }
 
     @Nullable
@@ -174,10 +241,14 @@ public class BasicMachineCasingBlockEntity extends BlockEntity implements ILight
     private void ejectLight(ServerLevel level) {
         int budget = MAX_EXTRACT;
         for (Direction direction : Direction.values()) {
-            if (budget <= 0 || storage.getLightStored() <= 0) return;
             if (getPanelType(direction) != PanelType.LIGHT_OUTPUT) continue;
             ILightStorage target = adjacentLight.get(level, worldPosition, direction);
-            if (target != null) budget -= LightTransfer.move(storage, target, budget);
+            if (target == null) continue;
+            if (!isSpectroscope()) {
+                budget -= LightTransfer.move(storage, target, budget);
+            } else if (getSplitIndex(direction) >= 0) {
+                LightTransfer.move(splitLights.get(getSplitIndex(direction)), target, MAX_EXTRACT);
+            }
         }
     }
 
@@ -205,7 +276,10 @@ public class BasicMachineCasingBlockEntity extends BlockEntity implements ILight
         if (side == null) return storage;
         PanelType type = getPanelType(side);
         if (type == PanelType.LIGHT_INPUT) return lightInput;
-        return type == PanelType.LIGHT_OUTPUT ? lightOutput : null;
+        if (type != PanelType.LIGHT_OUTPUT) return null;
+        if (!isSpectroscope()) return lightOutput;
+        int index = getSplitIndex(side);
+        return index < 0 ? null : splitOutputs.get(index);
     }
 
     @Nullable
@@ -265,6 +339,10 @@ public class BasicMachineCasingBlockEntity extends BlockEntity implements ILight
         });
         tag.put("Slots", slots);
         tag.put("light", storage.serializeNBT(registries));
+        CompoundTag splitTag = new CompoundTag();
+        splitLights.forEach(light -> splitTag.merge(light.serializeNBT(registries)));
+        tag.put("split_light", splitTag);
+        tag.putString("split_input", lightSplit.input().id());
         tag.put("items", inventory.serializeNBT(registries));
         tag.putInt("progress", progress);
     }
@@ -282,6 +360,14 @@ public class BasicMachineCasingBlockEntity extends BlockEntity implements ILight
         }
         updateMachine();
         storage.deserializeNBT(registries, tag.getCompound("light"));
+        lightSplit = Wavelength.byId(tag.getString("split_input")).map(LightSplit::of).orElse(LightSplit.WHITE);
+        CompoundTag splitTag = tag.getCompound("split_light");
+        for (int i = 0; i < splitLights.size(); i++) {
+            String id = lightSplit.outputs().get(i).id();
+            CompoundTag lightTag = new CompoundTag();
+            lightTag.putInt(id, splitTag.getInt(id));
+            splitLights.get(i).deserializeNBT(registries, lightTag);
+        }
         progress = tag.getInt("progress");
         active = tag.getBoolean("active");
         if (tag.contains("items")) inventory.deserializeNBT(registries, tag.getCompound("items"));
