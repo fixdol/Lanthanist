@@ -11,11 +11,19 @@
       "entries": [
         {
           "type": "minecraft:item",
+<<<<<<<< HEAD:src/generated/resources/data/lanthanist/loot_table/blocks/convex_lens.json
           "name": "lanthanist:convex_lens"
+========
+          "name": "lanthanist:creative_light_source"
+>>>>>>>> origin/main:src/generated/resources/data/lanthanist/loot_table/blocks/creative_light_source.json
         }
       ],
       "rolls": 1.0
     }
   ],
+<<<<<<<< HEAD:src/generated/resources/data/lanthanist/loot_table/blocks/convex_lens.json
   "random_sequence": "lanthanist:blocks/convex_lens"
+========
+  "random_sequence": "lanthanist:blocks/creative_light_source"
+>>>>>>>> origin/main:src/generated/resources/data/lanthanist/loot_table/blocks/creative_light_source.json
 }
