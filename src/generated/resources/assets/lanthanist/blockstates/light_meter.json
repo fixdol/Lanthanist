@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "lanthanist:block/light_meter",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "lanthanist:block/light_meter"
+    },
+    "facing=south": {
+      "model": "lanthanist:block/light_meter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lanthanist:block/light_meter",
+      "y": 270
+    }
+  }
+}

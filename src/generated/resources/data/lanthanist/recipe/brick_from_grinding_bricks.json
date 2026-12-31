@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "minecraft:bricks"
+  },
+  "light_per_tick": 300,
+  "result": {
+    "count": 4,
+    "id": "minecraft:brick"
+  },
+  "time": 100
+}

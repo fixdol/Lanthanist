@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_prism": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lanthanist:prism"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lanthanist:spectroscopy_panel"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_prism"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lanthanist:spectroscopy_panel"
+    ]
+  }
+}

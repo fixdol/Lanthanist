@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "minecraft:nether_wart_block"
+  },
+  "light_per_tick": 300,
+  "result": {
+    "count": 9,
+    "id": "minecraft:nether_wart"
+  },
+  "time": 100
+}

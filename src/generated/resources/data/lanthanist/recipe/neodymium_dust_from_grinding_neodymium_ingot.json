@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "lanthanist:neodymium_ingot"
+  },
+  "light_per_tick": 300,
+  "result": {
+    "count": 1,
+    "id": "lanthanist:neodymium_dust"
+  },
+  "time": 100
+}

@@ -1,99 +1,84 @@
 package com.fxd927.lanthanist.block.blockentity;
 
+import com.fxd927.lanthanist.capabilities.AdjacentCapability;
 import com.fxd927.lanthanist.capabilities.LanthanistCapabilities;
 import com.fxd927.lanthanist.light.ILightStorage;
+import com.fxd927.lanthanist.light.ILightStorageProvider;
+import com.fxd927.lanthanist.light.LightStorage;
+import com.fxd927.lanthanist.light.LightTransfer;
+import com.fxd927.lanthanist.light.SunFocus;
+import com.fxd927.lanthanist.light.Wavelength;
 import com.fxd927.lanthanist.registries.LanthanistBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 
-public class SunAbsorberBlockEntity extends BlockEntity implements ILightStorage {
-    private static final int MAX_LIGHT = 1000;
-    private static final int GENERATION_RATE = 5; // 動作確認しやすいよう少し上げました
-    private static final int TRANSFER_RATE = 20; // 1回に送電する量
-    private int lightStored = 0;
+public class SunAbsorberBlockEntity extends BlockEntity implements ILightStorageProvider {
+    private static final int CAPACITY = 2000;
+    private static final int GENERATION_RATE = 1;
+    private static final int MAX_EXTRACT = 2000;
+    private static final int FOCUS_UPDATE_INTERVAL = 20;
+
+    private final LightStorage storage = new LightStorage(CAPACITY, 0, MAX_EXTRACT) {
+        @Override
+        protected void onChanged() {
+            setChanged();
+        }
+    };
+    private final AdjacentCapability<ILightStorage> adjacent = new AdjacentCapability<>(LanthanistCapabilities.LightStorage.BLOCK);
+
+    private int focusCooldown;
+    private int focusMultiplier = 1;
 
     public SunAbsorberBlockEntity(BlockPos pos, BlockState state) {
         super(LanthanistBlockEntityTypes.SUN_ABSORBER.get(), pos, state);
     }
 
-    // Tick処理: 発電と送電の両方を行います
-    public static void tick(Level level, BlockPos pos, BlockState state, SunAbsorberBlockEntity be) {
-        if (level.isClientSide) return;
+    @Override
+    @Nullable
+    public ILightStorage getLightStorage(@Nullable Direction side) {
+        return side == Direction.UP ? null : storage;
+    }
 
-        boolean changed = false;
+    private int getFocusMultiplier(Level level) {
+        if (--focusCooldown <= 0) {
+            focusCooldown = FOCUS_UPDATE_INTERVAL;
+            focusMultiplier = SunFocus.above(level, worldPosition).getMultiplier();
+        }
+        return focusMultiplier;
+    }
 
-        // 1. 発電ロジック
-        // 直上が空が見える状態で、かつ昼間であれば発電
+    public static void serverTick(Level level, BlockPos pos, BlockState state, SunAbsorberBlockEntity be) {
+        if (!(level instanceof ServerLevel serverLevel)) return;
+
         if (level.isDay() && !level.isRaining() && level.canSeeSky(pos.above())) {
-            if (be.lightStored < MAX_LIGHT) {
-                be.lightStored = Math.min(be.lightStored + GENERATION_RATE, MAX_LIGHT);
-                changed = true;
-            }
+            be.storage.generateLight(Wavelength.WHITE, GENERATION_RATE * be.getFocusMultiplier(level));
         }
 
-        // 2. 送電（プッシュ）ロジック
-        if (be.lightStored > 0) {
-            for (Direction direction : Direction.values()) {
-                // 隣接ブロックの ILightStorage Capability を取得
-                ILightStorage targetStorage = level.getCapability(LanthanistCapabilities.LightStorage.BLOCK, pos.relative(direction), direction.getOpposite());
-
-                if (targetStorage != null && targetStorage.canReceive()) {
-                    int toSend = Math.min(be.lightStored, TRANSFER_RATE);
-                    int accepted = targetStorage.receiveLight(toSend, false);
-
-                    if (accepted > 0) {
-                        be.lightStored -= accepted;
-                        changed = true;
-                    }
-                }
-                if (be.lightStored <= 0) break;
-            }
-        }
-
-        // データに変更があった場合は保存を要求
-        if (changed) {
-            be.setChanged();
+        int budget = MAX_EXTRACT;
+        for (Direction direction : Direction.values()) {
+            if (budget <= 0 || be.storage.getLightStored() <= 0) break;
+            if (direction == Direction.UP) continue;
+            ILightStorage target = be.adjacent.get(serverLevel, pos, direction);
+            if (target != null) budget -= LightTransfer.move(be.storage, target, budget);
         }
     }
-
-    // --- ILightStorage の実装 ---
-
-    @Override
-    public int receiveLight(int maxReceive, boolean simulate) {
-        // このブロックは発電機なので外部からは受け入れない設定
-        return 0;
-    }
-
-    @Override
-    public int extractLight(int maxExtract, boolean simulate) {
-        int energyExtracted = Math.min(lightStored, maxExtract);
-        if (!simulate) {
-            lightStored -= energyExtracted;
-        }
-        return energyExtracted;
-    }
-
-    @Override public int getLightStored() { return lightStored; }
-    @Override public int getMaxLightStored() { return MAX_LIGHT; }
-    @Override public boolean canExtract() { return true; }
-    @Override public boolean canReceive() { return false; }
-
-    // --- データの保存と読み込み ---
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putInt("light_stored", this.lightStored);
+        tag.put("light", storage.serializeNBT(registries));
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.lightStored = tag.getInt("light_stored");
+        storage.deserializeNBT(registries, tag.getCompound("light"));
     }
 }

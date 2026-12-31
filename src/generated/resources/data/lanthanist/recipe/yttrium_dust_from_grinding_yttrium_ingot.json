@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "lanthanist:yttrium_ingot"
+  },
+  "light_per_tick": 300,
+  "result": {
+    "count": 1,
+    "id": "lanthanist:yttrium_dust"
+  },
+  "time": 100
+}

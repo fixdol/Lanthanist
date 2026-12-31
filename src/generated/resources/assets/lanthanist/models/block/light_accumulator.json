@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "lanthanist:block/light_accumulator_side",
+    "side": "lanthanist:block/light_accumulator_side",
+    "top": "lanthanist:block/light_accumulator_front"
+  }
+}

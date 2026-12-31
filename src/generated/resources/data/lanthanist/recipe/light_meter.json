@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "lanthanist:quartz_glass_optical_fiber"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "Q": {
+      "item": "lanthanist:quartz_glass"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "IQI",
+    "RFR",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:light_meter"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "L": {
+      "item": "lanthanist:lanthanum_ingot"
+    }
+  },
+  "pattern": [
+    "LGL",
+    "GGG",
+    "LGL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:convex_lens"
+  }
+}

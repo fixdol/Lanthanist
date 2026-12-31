@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "lanthanist:light_pressure_element"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "lanthanist:lanthanum_ingot"
+    }
+  },
+  "pattern": [
+    "ILI",
+    "LAL",
+    "ILI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:rotation_panel"
+  }
+}

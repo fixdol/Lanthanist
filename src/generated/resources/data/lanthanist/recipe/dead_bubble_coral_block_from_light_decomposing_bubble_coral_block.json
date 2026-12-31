@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:light_decomposing",
+  "ingredient": {
+    "item": "minecraft:bubble_coral_block"
+  },
+  "light_per_tick": 4,
+  "result": {
+    "count": 1,
+    "id": "minecraft:dead_bubble_coral_block"
+  },
+  "time": 100
+}

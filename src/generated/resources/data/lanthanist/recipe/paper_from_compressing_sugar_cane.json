@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:compressing",
+  "ingredient": {
+    "item": "minecraft:sugar_cane"
+  },
+  "light_per_tick": 300,
+  "result": {
+    "count": 2,
+    "id": "minecraft:paper"
+  },
+  "time": 100
+}

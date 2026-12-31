@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "lanthanist:lanthanum_ingot"
+    },
+    "T": {
+      "item": "lanthanist:prism"
+    }
+  },
+  "pattern": [
+    "ILI",
+    "LTL",
+    "ILI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:spectroscopy_panel"
+  }
+}

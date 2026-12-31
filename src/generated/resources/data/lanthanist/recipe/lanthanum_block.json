@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "L": {
+    "#": {
       "item": "lanthanist:lanthanum_ingot"
     }
   },
   "pattern": [
-    "LLL",
-    "LLL",
-    "LLL"
+    "###",
+    "###",
+    "###"
   ],
   "result": {
     "count": 1,

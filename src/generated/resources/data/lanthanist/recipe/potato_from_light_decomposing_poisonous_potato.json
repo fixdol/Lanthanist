@@ -1,0 +1,13 @@
+{
+  "type": "lanthanist:light_decomposing",
+  "ingredient": {
+    "item": "minecraft:poisonous_potato"
+  },
+  "light_per_tick": 1,
+  "result": {
+    "count": 1,
+    "id": "minecraft:potato"
+  },
+  "time": 100,
+  "wavelength": "260"
+}

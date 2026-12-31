@@ -3,7 +3,7 @@
   "category": "misc",
   "cookingtime": 100,
   "experience": 1.0,
-  "group": "dysprosium",
+  "group": "dysprosium_ingot",
   "ingredient": {
     "item": "lanthanist:deepslate_rare-earth_ore"
   },

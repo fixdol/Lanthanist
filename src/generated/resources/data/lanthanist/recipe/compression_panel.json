@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "lanthanist:light_pressure_element"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "Z": {
+      "item": "lanthanist:cerium_ingot"
+    }
+  },
+  "pattern": [
+    "IZI",
+    "ZAZ",
+    "IZI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:compression_panel"
+  }
+}

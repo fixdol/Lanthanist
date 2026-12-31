@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "minecraft:lily_of_the_valley"
+  },
+  "light_per_tick": 300,
+  "result": {
+    "count": 2,
+    "id": "minecraft:white_dye"
+  },
+  "time": 100
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_erbium_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lanthanist:erbium_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lanthanist:erbium_ingot_from_smelting_erbium_dust"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_erbium_dust"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lanthanist:erbium_ingot_from_smelting_erbium_dust"
+    ]
+  }
+}

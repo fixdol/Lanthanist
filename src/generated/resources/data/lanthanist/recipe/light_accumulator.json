@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "K": {
+      "item": "lanthanist:dysprosium_block"
+    }
+  },
+  "pattern": [
+    "III",
+    "GKG",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:light_accumulator"
+  }
+}
