@@ -1,0 +1,13 @@
+{
+  "type": "lanthanist:compressing",
+  "ingredient": {
+    "item": "minecraft:gravel"
+  },
+  "ingredient_count": 4,
+  "light_per_tick": 300,
+  "result": {
+    "count": 1,
+    "id": "minecraft:cobblestone"
+  },
+  "time": 100
+}

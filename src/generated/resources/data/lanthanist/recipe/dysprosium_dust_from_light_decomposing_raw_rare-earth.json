@@ -1,0 +1,14 @@
+{
+  "type": "lanthanist:light_decomposing",
+  "exact_wavelength": true,
+  "ingredient": {
+    "item": "lanthanist:raw_rare-earth"
+  },
+  "light_per_tick": 1,
+  "result": {
+    "count": 2,
+    "id": "lanthanist:dysprosium_dust"
+  },
+  "time": 200,
+  "wavelength": "580"
+}

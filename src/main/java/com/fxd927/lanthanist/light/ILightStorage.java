@@ -1,15 +1,21 @@
 package com.fxd927.lanthanist.light;
 
-public interface ILightStorage {
-    int receiveLight(int maxReceive, boolean simulate);
+import java.util.Set;
 
-    int extractLight(int maxExtract, boolean simulate);
+public interface ILightStorage {
+    int receiveLight(Wavelength wavelength, int maxReceive, boolean simulate);
+
+    int extractLight(Wavelength wavelength, int maxExtract, boolean simulate);
+
+    int getLightStored(Wavelength wavelength);
 
     int getLightStored();
 
     int getMaxLightStored();
 
+    Set<Wavelength> getStoredWavelengths();
+
     boolean canExtract();
 
-    boolean canReceive();
+    boolean canReceive(Wavelength wavelength);
 }

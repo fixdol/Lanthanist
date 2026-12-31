@@ -1,0 +1,9 @@
+{
+  "parent": "lanthanist:block/glowing_window",
+  "textures": {
+    "front": "lanthanist:block/light_accumulator_front_on",
+    "front_glow": "lanthanist:block/light_accumulator_front_glow",
+    "side": "lanthanist:block/light_accumulator_side_on",
+    "side_glow": "lanthanist:block/light_accumulator_side_glow"
+  }
+}

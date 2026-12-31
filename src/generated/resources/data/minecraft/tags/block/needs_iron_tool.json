@@ -1,0 +1,20 @@
+{
+  "values": [
+    "lanthanist:rare-earth_ore",
+    "lanthanist:deepslate_rare-earth_ore",
+    "lanthanist:raw_rare-earth_block",
+    "lanthanist:sun_absorber",
+    "lanthanist:light_accumulator",
+    "lanthanist:light_meter",
+    "lanthanist:creative_light_source",
+    "lanthanist:basic_machine_casing",
+    "lanthanist:light_decomposer",
+    "lanthanist:neodymium_block",
+    "lanthanist:dysprosium_block",
+    "lanthanist:erbium_block",
+    "lanthanist:lanthanum_block",
+    "lanthanist:cerium_block",
+    "lanthanist:samarium_block",
+    "lanthanist:yttrium_block"
+  ]
+}

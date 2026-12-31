@@ -1,0 +1,13 @@
+{
+  "type": "lanthanist:light_decomposing",
+  "ingredient": {
+    "item": "minecraft:mossy_cobblestone_slab"
+  },
+  "light_per_tick": 1,
+  "result": {
+    "count": 1,
+    "id": "minecraft:cobblestone_slab"
+  },
+  "time": 100,
+  "wavelength": "260"
+}

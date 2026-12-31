@@ -1,0 +1,13 @@
+{
+  "type": "lanthanist:light_decomposing",
+  "ingredient": {
+    "item": "minecraft:mossy_cobblestone_wall"
+  },
+  "light_per_tick": 1,
+  "result": {
+    "count": 1,
+    "id": "minecraft:cobblestone_wall"
+  },
+  "time": 100,
+  "wavelength": "260"
+}

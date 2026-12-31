@@ -1,21 +1,69 @@
 {
-  "credit": "Made with Blockbench",
+  "ambientocclusion": false,
   "textures": {
-    "0": "lanthanist:block/optical_fiber",
-    "particle": "lanthanist:block/optical_fiber"
+    "0": "lanthanist:block/quartz_glass_optical_fiber",
+    "particle": "#0"
   },
   "elements": [
     {
-      "from": [5, 5, 0],
-      "to": [11, 11, 5],
-      "rotation": {"angle": 0, "axis": "y", "origin": [7, 7, 7]},
+      "from": [
+        5,
+        5,
+        0
+      ],
+      "to": [
+        11,
+        11,
+        5
+      ],
       "faces": {
-        "north": {"uv": [0, 0, 3, 3], "texture": "#0"},
-        "east": {"uv": [5.5, 0, 3, 3], "texture": "#0"},
-        "south": {"uv": [0, 0, 3, 3], "texture": "#0"},
-        "west": {"uv": [3, 0, 5.5, 3], "texture": "#0"},
-        "up": {"uv": [3, 3, 5.5, 0], "rotation": 90, "texture": "#0"},
-        "down": {"uv": [5.5, 0, 3, 3], "rotation": 90, "texture": "#0"}
+        "east": {
+          "uv": [
+            3,
+            0,
+            5.5,
+            3
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            5.5,
+            3
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            3,
+            0,
+            5.5,
+            3
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            5.5,
+            3
+          ],
+          "texture": "#0",
+          "rotation": 90
+        },
+        "north": {
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ],
+          "texture": "#0"
+        }
       }
     }
   ]

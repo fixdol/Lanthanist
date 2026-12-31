@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.0,
+  "group": "neodymium_ingot",
+  "ingredient": {
+    "item": "lanthanist:neodymium_dust"
+  },
+  "result": {
+    "count": 1,
+    "id": "lanthanist:neodymium_ingot"
+  }
+}

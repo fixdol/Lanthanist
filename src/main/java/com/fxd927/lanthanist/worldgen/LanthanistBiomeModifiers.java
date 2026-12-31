@@ -21,7 +21,8 @@ public class LanthanistBiomeModifiers {
 
         context.register(ADD_RARE_EARTH_ORE, new BiomeModifiers.AddFeaturesBiomeModifier(
                 biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
-                HolderSet.direct(placedFeatures.getOrThrow(LanthanistPlacedFeatures.RARE_EARTH_ORE_PLACED_KEY)),
+                HolderSet.direct(placedFeatures.getOrThrow(LanthanistPlacedFeatures.RARE_EARTH_ORE_PLACED_KEY),
+                        placedFeatures.getOrThrow(LanthanistPlacedFeatures.RARE_EARTH_ORE_SMALL_PLACED_KEY)),
                 GenerationStep.Decoration.UNDERGROUND_ORES));
     }
 

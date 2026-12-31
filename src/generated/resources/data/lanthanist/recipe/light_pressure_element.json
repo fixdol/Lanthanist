@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "X": {
+      "item": "lanthanist:yttrium_ingot"
+    },
+    "Y": {
+      "item": "minecraft:gold_ingot"
+    },
+    "Z": {
+      "item": "lanthanist:cerium_ingot"
+    }
+  },
+  "pattern": [
+    "GZG",
+    "YXY",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:light_pressure_element"
+  }
+}

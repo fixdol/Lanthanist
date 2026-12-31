@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "minecraft:breeze_rod"
+  },
+  "light_per_tick": 300,
+  "result": {
+    "count": 8,
+    "id": "minecraft:wind_charge"
+  },
+  "time": 100
+}

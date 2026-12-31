@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "lanthanist:block/light_decomposer_front_on",
+    "side": "lanthanist:block/light_decomposer_side",
+    "top": "lanthanist:block/light_decomposer_top"
+  }
+}

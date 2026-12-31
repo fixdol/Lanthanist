@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:compressing",
+  "ingredient": {
+    "item": "minecraft:stone"
+  },
+  "light_per_tick": 300,
+  "result": {
+    "count": 1,
+    "id": "minecraft:deepslate"
+  },
+  "time": 100
+}

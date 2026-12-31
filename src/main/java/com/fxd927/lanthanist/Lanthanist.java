@@ -1,17 +1,15 @@
 package com.fxd927.lanthanist;
 
 import com.fxd927.lanthanist.capabilities.LanthanistCapabilities;
-import com.fxd927.lanthanist.light.ILightStorage;
-import com.fxd927.lanthanist.light.ILightStorageProvider;
+import com.fxd927.lanthanist.client.PanelOverlay;
+import com.fxd927.lanthanist.client.renderer.BasicMachineCasingRenderer;
+import com.fxd927.lanthanist.client.screen.CreativeLightSourceScreen;
+import com.fxd927.lanthanist.client.screen.LightDecomposerScreen;
+import com.fxd927.lanthanist.client.screen.LightMeterScreen;
+import com.fxd927.lanthanist.network.LanthanistPayloads;
 import com.fxd927.lanthanist.registries.*;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -21,15 +19,14 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-
-import javax.annotation.Nullable;
-
-import static com.mojang.text2speech.Narrator.LOGGER;
 
 @Mod(Lanthanist.MODID)
 public class Lanthanist
@@ -40,12 +37,18 @@ public class Lanthanist
     {
         modEventBus.addListener(this::commonSetup);
         LanthanistCreativeModeTabs.CREATIVE_MODE_TAB.register(modEventBus);
+        LanthanistMetals.init();
         LanthanistBlocks.BLOCKS.register(modEventBus);
         LanthanistBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
         LanthanistItems.ITEMS.register(modEventBus);
+        LanthanistMenuTypes.MENU_TYPES.register(modEventBus);
+        LanthanistRecipes.RECIPE_TYPES.register(modEventBus);
+        LanthanistRecipes.RECIPE_SERIALIZERS.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);
+        modEventBus.addListener(LanthanistCapabilities::register);
+        modEventBus.addListener(LanthanistPayloads::register);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
@@ -55,41 +58,15 @@ public class Lanthanist
 
     private void addCreative(BuildCreativeModeTabContentsEvent event)
     {
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS){
-            event.accept(LanthanistItems.DYSPROSIUM_INGOT);
-            event.accept(LanthanistItems.DYSPROSIUM_NUGGET);
+        for (LanthanistMetals metal : LanthanistMetals.values()) {
+            if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+                event.accept(metal.ingot());
+                event.accept(metal.nugget());
+                event.accept(metal.dust());
+            } else if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+                event.accept(metal.block());
+            }
         }
-        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS){
-            event.accept(LanthanistBlocks.DYSPROSIUM_BLOCK);
-        }
-    }
-
-    private void registerCapabilities(final RegisterCapabilitiesEvent event) {
-        registerEnergyCapability(event, LanthanistBlocks.SUN_ABSORBER.get());
-        registerEnergyCapability(event, LanthanistBlocks.GLASS_OPTICAL_FIBER_BLOCK.get());
-        registerEnergyCapability(event, LanthanistBlocks.LIGHT_ACCUMULATOR_BLOCK.get());
-    }
-
-    private static void registerEnergyCapability(RegisterCapabilitiesEvent event, Block block) {
-        event.registerBlock(
-                LanthanistCapabilities.LightStorage.BLOCK,
-                Lanthanist::provideLightCapability,
-                block
-        );
-        LOGGER.info("Registered energy capability for block {}", block);
-    }
-
-    private static @Nullable ILightStorage provideLightCapability(
-            Level level,
-            BlockPos pos,
-            BlockState state,
-            @Nullable BlockEntity blockEntity,
-            Direction direction
-    ) {
-        if (blockEntity instanceof ILightStorageProvider lightStorageProvider) {
-            return lightStorageProvider.getLightStorage();
-        }
-        return null;
     }
 
     @SubscribeEvent
@@ -100,6 +77,26 @@ public class Lanthanist
     @EventBusSubscriber(modid = MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents
     {
+        @SubscribeEvent
+        public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event)
+        {
+            event.registerBlockEntityRenderer(LanthanistBlockEntityTypes.BASIC_MACHINE_CASING.get(), BasicMachineCasingRenderer::new);
+        }
+
+        @SubscribeEvent
+        public static void registerGuiLayers(RegisterGuiLayersEvent event)
+        {
+            event.registerAbove(VanillaGuiLayers.CROSSHAIR, ResourceLocation.fromNamespaceAndPath(MODID, "panel_overlay"), PanelOverlay::render);
+        }
+
+        @SubscribeEvent
+        public static void registerScreens(RegisterMenuScreensEvent event)
+        {
+            event.register(LanthanistMenuTypes.LIGHT_DECOMPOSER.get(), LightDecomposerScreen::new);
+            event.register(LanthanistMenuTypes.LIGHT_METER.get(), LightMeterScreen::new);
+            event.register(LanthanistMenuTypes.CREATIVE_LIGHT_SOURCE.get(), CreativeLightSourceScreen::new);
+        }
+
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event)
         {

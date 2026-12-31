@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lanthanist:light_pressure_element"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_yttrium_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lanthanist:yttrium_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_yttrium_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lanthanist:light_pressure_element"
+    ]
+  }
+}

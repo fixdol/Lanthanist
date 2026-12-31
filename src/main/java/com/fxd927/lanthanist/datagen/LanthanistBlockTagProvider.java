@@ -1,5 +1,6 @@
 package com.fxd927.lanthanist.datagen;
 
+import net.minecraft.core.Holder;
 import com.fxd927.lanthanist.Lanthanist;
 import com.fxd927.lanthanist.registries.LanthanistBlocks;
 import net.minecraft.core.HolderLookup;
@@ -18,21 +19,9 @@ public class LanthanistBlockTagProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-       tag(BlockTags.NEEDS_DIAMOND_TOOL)
-                .add(LanthanistBlocks.CERIUM_BLOCK.get())
-                .add(LanthanistBlocks.DYSPROSIUM_BLOCK.get())
-                .add(LanthanistBlocks.LANTHANUM_BLOCK.get())
-                .add(LanthanistBlocks.RARE_EARTH_ORE.get())
-                .add(LanthanistBlocks.DEEPSLATE_RARE_EARTH_ORE.get())
-                .add(LanthanistBlocks.RAW_RARE_EARTH_BLOCK.get())
-                .add(LanthanistBlocks.SUN_ABSORBER.get());
-       tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(LanthanistBlocks.CERIUM_BLOCK.get())
-                .add(LanthanistBlocks.DYSPROSIUM_BLOCK.get())
-                .add(LanthanistBlocks.LANTHANUM_BLOCK.get())
-                .add(LanthanistBlocks.RARE_EARTH_ORE.get())
-                .add(LanthanistBlocks.DEEPSLATE_RARE_EARTH_ORE.get())
-                .add(LanthanistBlocks.RAW_RARE_EARTH_BLOCK.get())
-                .add(LanthanistBlocks.SUN_ABSORBER.get());
+        LanthanistBlocks.BLOCKS.getEntries().stream().map(Holder::value).forEach(block -> {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE).add(block);
+            if (block.defaultBlockState().requiresCorrectToolForDrops()) tag(BlockTags.NEEDS_IRON_TOOL).add(block);
+        });
     }
 }

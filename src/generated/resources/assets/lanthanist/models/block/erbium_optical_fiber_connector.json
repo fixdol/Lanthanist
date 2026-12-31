@@ -1,0 +1,6 @@
+{
+  "parent": "lanthanist:block/optical_fiber_connector",
+  "textures": {
+    "0": "lanthanist:block/erbium_optical_fiber"
+  }
+}

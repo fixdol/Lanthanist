@@ -17,18 +17,14 @@ public class LanthanistBlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        dropSelf(LanthanistBlocks.CERIUM_BLOCK.get());
-        dropSelf(LanthanistBlocks.BASIC_MACHINE_CASING_BLOCK.get());
-        dropSelf(LanthanistBlocks.DYSPROSIUM_BLOCK.get());
-        dropSelf(LanthanistBlocks.LANTHANUM_BLOCK.get());
-        dropSelf(LanthanistBlocks.LIGHT_ACCUMULATOR_BLOCK.get());
-        dropSelf(LanthanistBlocks.RAW_RARE_EARTH_BLOCK.get());
-        dropSelf(LanthanistBlocks.SUN_ABSORBER.get());
-
-        add(LanthanistBlocks.RARE_EARTH_ORE.get(),
-                block -> createOreDrop(LanthanistBlocks.RARE_EARTH_ORE.get(), LanthanistItems.RAW_RARE_EARTH.get()));
-        add(LanthanistBlocks.DEEPSLATE_RARE_EARTH_ORE.get(),
-                block -> createOreDrop(LanthanistBlocks.DEEPSLATE_RARE_EARTH_ORE.get(), LanthanistItems.RAW_RARE_EARTH.get()));
+        Set<Block> ores = Set.of(LanthanistBlocks.RARE_EARTH_ORE.get(), LanthanistBlocks.DEEPSLATE_RARE_EARTH_ORE.get());
+        for (Block block : getKnownBlocks()) {
+            if (ores.contains(block)) {
+                add(block, createOreDrop(block, LanthanistItems.RAW_RARE_EARTH.get()));
+            } else {
+                dropSelf(block);
+            }
+        }
     }
 
     @Override

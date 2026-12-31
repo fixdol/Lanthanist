@@ -1,88 +1,74 @@
 package com.fxd927.lanthanist.block;
 
 import com.fxd927.lanthanist.block.blockentity.BasicMachineCasingBlockEntity;
+import com.fxd927.lanthanist.panel.PanelType;
+import com.fxd927.lanthanist.registries.LanthanistBlockEntityTypes;
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
 
 public class BasicMachineCasingBlock extends BaseEntityBlock {
-    public static final MapCodec<BasicMachineCasingBlock> CODEC = RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                    BlockBehaviour.Properties.CODEC.fieldOf("properties").forGetter(block -> block.properties)
-            ).apply(instance, BasicMachineCasingBlock::new)
-    );
+    public static final MapCodec<BasicMachineCasingBlock> CODEC = simpleCodec(BasicMachineCasingBlock::new);
 
     public BasicMachineCasingBlock(Properties properties) {
         super(properties);
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
-                                              InteractionHand hand, BlockHitResult hit) {
-        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
-
-        Direction dir = hit.getDirection();
-        BlockEntity be = level.getBlockEntity(pos);
-        if (!(be instanceof BasicMachineCasingBlockEntity slotBE)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-
-        if (!stack.isEmpty()) {
-            boolean success = slotBE.insertItem(dir, stack, pos);
-            return success
-                    ? ItemInteractionResult.sidedSuccess(true)
-                    : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION; // ← ALLOWED_ITEMS 以外は PASS
-        } else {
-            boolean success = slotBE.extractItem(dir, player, pos);
-            return ItemInteractionResult.sidedSuccess(success);
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (PanelType.of(stack) == null
+                || !(level.getBlockEntity(pos) instanceof BasicMachineCasingBlockEntity casing)
+                || !casing.getPanel(hitResult.getDirection()).isEmpty()) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-    }
-
-
-    @Override
-    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if (!(entity instanceof Player player)) return;
-        if (level.isClientSide) return;
-
-        BlockEntity be = level.getBlockEntity(pos);
-        if (!(be instanceof BasicMachineCasingBlockEntity slotBE)) return;
-
-        if (slotBE.isSmeltingEnabled()) {
-            if (player.getHealth() < player.getMaxHealth()) {
-                player.heal(1.0F); // ハート0.5個回復
-            }
+        if (!level.isClientSide && casing.insertPanel(hitResult.getDirection(), stack)) {
+            stack.consume(1, player);
+            level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.8F, 1.0F);
         }
-
-        super.stepOn(level, pos, state, entity);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
-        if (!level.isClientSide && state.getBlock() != newState.getBlock()) {
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be instanceof BasicMachineCasingBlockEntity slotBE) {
-                for (Direction dir : Direction.values()) {
-                    ItemStack stack = slotBE.peekItem(dir);
-                    if (!stack.isEmpty()) {
-                        popResource(level, pos, stack);
-                    }
-                }
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!player.isSecondaryUseActive() || !player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof BasicMachineCasingBlockEntity casing) {
+            ItemStack removed = casing.removePanel(hitResult.getDirection());
+            if (!removed.isEmpty()) {
+                if (!player.getInventory().add(removed)) player.drop(removed, false);
+                level.playSound(null, pos, SoundEvents.LANTERN_BREAK, SoundSource.BLOCKS, 0.8F, 1.0F);
             }
         }
-        super.onRemove(state, level, pos, newState, isMoving);
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!level.isClientSide && !state.is(newState.getBlock())
+                && level.getBlockEntity(pos) instanceof BasicMachineCasingBlockEntity casing) {
+            for (Direction direction : Direction.values()) {
+                popResource(level, pos, casing.getPanel(direction));
+            }
+            for (int slot = 0; slot < casing.getInventory().getSlots(); slot++) {
+                popResource(level, pos, casing.getInventory().getStackInSlot(slot));
+            }
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override
@@ -98,5 +84,12 @@ public class BasicMachineCasingBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BasicMachineCasingBlockEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide) return null;
+        return createTickerHelper(type, LanthanistBlockEntityTypes.BASIC_MACHINE_CASING.get(), BasicMachineCasingBlockEntity::serverTick);
     }
 }

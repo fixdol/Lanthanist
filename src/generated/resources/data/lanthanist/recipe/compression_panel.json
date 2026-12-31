@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "lanthanist:light_pressure_element"
+    },
+    "H": {
+      "item": "lanthanist:cerium_nugget"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "IHI",
+    "HAH",
+    "IHI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lanthanist:compression_panel"
+  }
+}

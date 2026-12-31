@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_samarium_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lanthanist:samarium_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lanthanist:samarium_ingot_from_nuggets"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_samarium_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lanthanist:samarium_ingot_from_nuggets"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "lanthanist:block/quartz_glass_optical_fiber"
+      }
+    },
+    {
+      "apply": {
+        "model": "lanthanist:block/quartz_glass_optical_fiber_connector",
+        "x": 90
+      },
+      "when": {
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "lanthanist:block/quartz_glass_optical_fiber_connector",
+        "x": 270
+      },
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "lanthanist:block/quartz_glass_optical_fiber_connector"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "lanthanist:block/quartz_glass_optical_fiber_connector",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "lanthanist:block/quartz_glass_optical_fiber_connector",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "lanthanist:block/quartz_glass_optical_fiber_connector",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    }
+  ]
+}

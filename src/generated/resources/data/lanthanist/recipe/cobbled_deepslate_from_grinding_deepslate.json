@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "minecraft:deepslate"
+  },
+  "light_per_tick": 300,
+  "result": {
+    "count": 1,
+    "id": "minecraft:cobbled_deepslate"
+  },
+  "time": 100
+}

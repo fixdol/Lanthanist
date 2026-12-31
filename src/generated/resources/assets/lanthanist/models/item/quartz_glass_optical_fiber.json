@@ -1,0 +1,6 @@
+{
+  "parent": "lanthanist:item/optical_fiber",
+  "textures": {
+    "0": "lanthanist:block/quartz_glass_optical_fiber"
+  }
+}

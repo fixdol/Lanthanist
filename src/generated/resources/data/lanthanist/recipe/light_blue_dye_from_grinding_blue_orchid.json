@@ -1,0 +1,12 @@
+{
+  "type": "lanthanist:grinding",
+  "ingredient": {
+    "item": "minecraft:blue_orchid"
+  },
+  "light_per_tick": 300,
+  "result": {
+    "count": 2,
+    "id": "minecraft:light_blue_dye"
+  },
+  "time": 100
+}
